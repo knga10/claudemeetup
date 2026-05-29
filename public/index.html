@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speak at a Claude Meetup — Claude Community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --coral:#C15F3C;--coral-light:#E8926E;--coral-xlight:#F7E8E1;
+    --pampas:#F4F3EE;--cloudy:#B1ADA1;--charcoal:#2C2A26;--mid:#5E5A54;
+    --border:#D8D4CC;--white:#FFFFFF;
+    --font-display:'Playfair Display',Georgia,serif;
+    --font-body:'DM Sans',system-ui,sans-serif;
+    --radius:10px;--radius-sm:6px;
+  }
+  body{font-family:var(--font-body);background:var(--pampas);color:var(--charcoal);min-height:100vh;}
+  .page-wrap{max-width:720px;margin:0 auto;padding:2rem 1.5rem 4rem;}
+
+  .header{text-align:center;padding:2.5rem 0 2rem;}
+  .logo-area{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:1.5rem;}
+  .logo-dot{width:32px;height:32px;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;}
+  .logo-dot svg{width:18px;height:18px;fill:white;}
+  .logo-name{font-family:var(--font-display);font-size:1.1rem;font-weight:500;color:var(--charcoal);letter-spacing:.01em;}
+  .header-links{display:flex;align-items:center;justify-content:center;gap:1.5rem;font-size:.82rem;margin-bottom:2rem;}
+  .header-links a{color:var(--coral);text-decoration:none;font-weight:500;transition:opacity .15s;}
+  .header-links a:hover{opacity:.75;}
+  .header-links .sep{color:var(--border);}
+  h1{font-family:var(--font-display);font-size:2.2rem;font-weight:600;line-height:1.2;color:var(--charcoal);margin-bottom:.75rem;}
+  h1 em{font-style:normal;color:var(--coral);}
+  .subtitle{font-size:.95rem;color:var(--mid);line-height:1.6;max-width:520px;margin:0 auto;}
+  .divider{width:48px;height:2px;background:var(--coral);border-radius:2px;margin:1.5rem auto;}
+
+  .card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);padding:2rem;margin-bottom:1.5rem;}
+  .card-title{font-family:var(--font-display);font-size:1.15rem;font-weight:500;color:var(--charcoal);margin-bottom:1.25rem;display:flex;align-items:center;gap:8px;}
+  .card-title span.num{width:24px;height:24px;border-radius:50%;background:var(--coral);color:white;font-family:var(--font-body);font-size:.75rem;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+  .field{margin-bottom:1.1rem;}
+  .field:last-child{margin-bottom:0;}
+  label{display:block;font-size:.82rem;font-weight:500;color:var(--mid);letter-spacing:.03em;text-transform:uppercase;margin-bottom:.4rem;}
+  label .req{color:var(--coral);margin-left:2px;}
+  input[type=text],input[type=email],input[type=url],select,textarea{
+    width:100%;padding:.6rem .85rem;border:1px solid var(--border);border-radius:var(--radius-sm);
+    font-family:var(--font-body);font-size:.93rem;color:var(--charcoal);background:var(--white);
+    outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--coral);box-shadow:0 0 0 3px rgba(193,95,60,.12);}
+  textarea{resize:vertical;min-height:110px;line-height:1.55;}
+  .field-hint{font-size:.78rem;color:var(--cloudy);margin-top:.3rem;}
+  .char-count{font-size:.78rem;color:var(--cloudy);text-align:right;margin-top:.3rem;}
+  .char-count.warn{color:var(--coral);}
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+
+  /* Multi-select tool chips */
+  .tool-options{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.25rem;}
+  .tool-chip{
+    padding:.45rem 1rem;border:1px solid var(--border);border-radius:20px;
+    font-size:.88rem;cursor:pointer;color:var(--mid);background:transparent;
+    transition:all .15s;font-family:var(--font-body);user-select:none;
+  }
+  .tool-chip:hover{border-color:var(--coral);color:var(--coral);}
+  .tool-chip.selected{background:var(--coral);border-color:var(--coral);color:white;font-weight:500;}
+  .tool-chip .chip-icon{margin-right:4px;}
+
+  /* Calendar */
+  .cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+  .cal-nav{display:flex;align-items:center;gap:.5rem;}
+  .cal-nav button{width:30px;height:30px;border:1px solid var(--border);border-radius:var(--radius-sm);background:transparent;cursor:pointer;font-size:1rem;color:var(--mid);display:flex;align-items:center;justify-content:center;transition:background .12s,color .12s;font-family:var(--font-body);}
+  .cal-nav button:hover{background:var(--coral-xlight);color:var(--coral);}
+  .cal-month-label{font-family:var(--font-display);font-size:1rem;font-weight:500;min-width:160px;text-align:center;}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+  .cal-day-name{text-align:center;font-size:.72rem;font-weight:500;color:var(--cloudy);letter-spacing:.04em;text-transform:uppercase;padding:.3rem 0;}
+  .cal-day-name.weekend{color:var(--border);}
+  .cal-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-sm);font-size:.85rem;cursor:default;transition:background .1s;}
+  .cal-cell.valid{cursor:pointer;color:var(--charcoal);}
+  .cal-cell.valid:hover{background:var(--coral-xlight);}
+  .cal-cell.selected{background:var(--coral)!important;color:white!important;font-weight:500;}
+  .cal-cell.past{color:var(--border);}
+  .cal-cell.today-cell{border:1px solid var(--coral);color:var(--coral);font-weight:500;}
+  .cal-cell.today-cell.selected{color:white;border-color:transparent;}
+
+  /* Selected dates */
+  .selected-dates{margin-top:1rem;}
+  .dates-label{font-size:.82rem;font-weight:500;color:var(--mid);letter-spacing:.03em;text-transform:uppercase;margin-bottom:.5rem;}
+  .date-list{display:flex;flex-wrap:wrap;gap:.4rem;}
+  .date-tag{display:flex;align-items:center;gap:5px;background:var(--coral-xlight);border:1px solid #E8C4B4;color:var(--coral);border-radius:20px;font-size:.8rem;padding:.25rem .65rem;}
+  .date-tag button{background:none;border:none;cursor:pointer;color:var(--coral);font-size:.85rem;padding:0;line-height:1;opacity:.7;font-family:var(--font-body);}
+  .date-tag button:hover{opacity:1;}
+  .dates-empty{font-size:.85rem;color:var(--cloudy);font-style:italic;}
+  .dates-counter{font-size:.78rem;color:var(--mid);margin-top:.4rem;}
+
+  /* Submit */
+  .submit-area{text-align:center;padding:1rem 0 0;}
+  .submit-btn{display:inline-block;background:var(--coral);color:white;border:none;border-radius:var(--radius-sm);padding:.85rem 2.5rem;font-family:var(--font-body);font-size:1rem;font-weight:500;cursor:pointer;transition:background .15s,transform .1s;min-width:280px;}
+  .submit-btn:hover:not(:disabled){background:var(--coral-light);}
+  .submit-btn:active:not(:disabled){transform:scale(.98);}
+  .submit-btn:disabled{opacity:.6;cursor:not-allowed;}
+  .submit-hint{font-size:.8rem;color:var(--cloudy);margin-top:.6rem;}
+
+  .error-banner{display:none;background:#FFF0F0;border:1px solid #F09595;border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1rem;font-size:.88rem;color:#A32D2D;line-height:1.5;}
+  .error-banner.show{display:block;}
+  .success-banner{display:none;background:#F0FAF5;border:1px solid #93D4B3;border-radius:var(--radius);padding:2rem 1.5rem;text-align:center;margin-bottom:1.5rem;}
+  .success-banner.show{display:block;}
+  .success-icon{font-size:2.5rem;margin-bottom:.75rem;}
+  .success-title{font-family:var(--font-display);font-size:1.3rem;color:#0F6E56;margin-bottom:.5rem;}
+  .success-msg{font-size:.92rem;color:#1D9E75;line-height:1.6;margin-bottom:1rem;}
+  .success-links{display:flex;justify-content:center;gap:1.25rem;flex-wrap:wrap;}
+  .success-links a{color:var(--coral);font-weight:500;text-decoration:none;font-size:.88rem;}
+  .success-links a:hover{text-decoration:underline;}
+
+  .sponsor-bar{text-align:center;padding:1.5rem 0 0;font-size:.8rem;color:var(--cloudy);}
+  .sponsor-bar a{color:var(--coral);text-decoration:none;font-weight:500;}
+  .sponsor-bar a:hover{text-decoration:underline;}
+
+  @media(max-width:540px){
+    .row-2{grid-template-columns:1fr;}
+    h1{font-size:1.7rem;}
+    .card{padding:1.25rem;}
+    .submit-btn{min-width:0;width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <header class="header">
+    <div class="logo-area">
+      <div class="logo-dot">
+        <svg viewBox="0 0 20 20"><path d="M10 2C5.58 2 2 5.58 2 10s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm0 14.4A6.4 6.4 0 1 1 10 3.6a6.4 6.4 0 0 1 0 12.8zm.8-9.6h-1.6v4.8l4.16 2.52.8-1.32-3.36-2V6.8z"/></svg>
+      </div>
+      <span class="logo-name">Claude Community</span>
+    </div>
+    <div class="header-links">
+      <a href="https://claudecommunity.com.au" target="_blank">claudecommunity.com.au ↗</a>
+      <span class="sep">·</span>
+      <a href="https://discord.gg/G9frgeGyG" target="_blank">Join Discord ↗</a>
+    </div>
+    <h1>Speak at a<br><em>Claude Meetup</em></h1>
+    <div class="divider"></div>
+    <p class="subtitle">Got something worth sharing? We'd love to hear from you. Fill in your details and we'll be in touch.</p>
+  </header>
+
+  <div id="errorBanner" class="error-banner"></div>
+
+  <div id="successBanner" class="success-banner">
+    <div class="success-icon">🎉</div>
+    <div class="success-title">Expression of interest received!</div>
+    <div class="success-msg">Thanks for putting your hand up — check your inbox for a confirmation.<br>We'll be in touch soon.</div>
+    <div class="success-links">
+      <a href="https://claudecommunity.com.au" target="_blank">Visit Claude Community ↗</a>
+      <a href="https://discord.gg/G9frgeGyG" target="_blank">Join our Discord ↗</a>
+    </div>
+  </div>
+
+  <form id="speakerForm" novalidate>
+
+    <!-- 1. About you -->
+    <div class="card">
+      <div class="card-title"><span class="num">1</span> About you</div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="fullName">Full name <span class="req">*</span></label>
+          <input type="text" id="fullName" placeholder="Alex Chen" required>
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="alex@example.com" required>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="linkedin">LinkedIn</label>
+          <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourname">
+        </div>
+        <div class="field">
+          <label for="website">Website</label>
+          <input type="url" id="website" placeholder="https://yoursite.com">
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="industry">Industry</label>
+          <input type="text" id="industry" placeholder="e.g. Healthcare, Finance, Education…">
+        </div>
+        <div class="field">
+          <label>Claude tools used <span style="font-weight:300;text-transform:none;font-size:.75rem;">(select all that apply)</span></label>
+          <div class="tool-options" id="toolOptions">
+            <button type="button" class="tool-chip" data-tool="Code"><span class="chip-icon">⌨️</span> Code</button>
+            <button type="button" class="tool-chip" data-tool="Chat"><span class="chip-icon">💬</span> Chat</button>
+            <button type="button" class="tool-chip" data-tool="Cowork"><span class="chip-icon">🤝</span> Cowork</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Your talk -->
+    <div class="card">
+      <div class="card-title"><span class="num">2</span> Your talk</div>
+
+      <div class="field">
+        <label for="talkTitle">Talk title <span class="req">*</span></label>
+        <input type="text" id="talkTitle" placeholder="e.g. Building agents with Claude that actually work" required>
+      </div>
+
+      <div class="field">
+        <label for="talkTopic">Topic <span class="req">*</span></label>
+        <input type="text" id="talkTopic" placeholder="e.g. AI agents, prompt engineering, product building…" required>
+      </div>
+
+      <div class="field">
+        <label for="talkAbstract">Abstract <span class="req">*</span> <span style="font-weight:300;text-transform:none;font-size:.75rem;">(max 200 words)</span></label>
+        <textarea id="talkAbstract" placeholder="What's your talk about? What will the audience take away?" required></textarea>
+        <div id="charCount" class="char-count">0 / 200 words</div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="talkLength">Presentation length <span class="req">*</span></label>
+          <select id="talkLength" required>
+            <option value="">Select length…</option>
+            <option>Lightning (5 min)</option>
+            <option>Short (10 min)</option>
+            <option>Standard (20 min)</option>
+            <option>Extended (30 min)</option>
+            <option>Workshop (45 min)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="prevTalk">Previous presentation link</label>
+          <input type="url" id="prevTalk" placeholder="https://slides.com or YouTube link">
+          <div class="field-hint">Optional — slides, recording, or talk page</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Availability -->
+    <div class="card">
+      <div class="card-title"><span class="num">3</span> Preferred dates</div>
+      <p style="font-size:.85rem;color:var(--mid);margin-bottom:1.25rem;line-height:1.5;">
+        Pick up to <strong>10</strong> preferred dates — Mon–Thu, next 6 months. We'll reach out to confirm a time.
+      </p>
+
+      <div class="cal-header">
+        <div class="cal-nav">
+          <button type="button" id="prevMonth">&#8249;</button>
+          <span class="cal-month-label" id="monthLabel"></span>
+          <button type="button" id="nextMonth">&#8250;</button>
+        </div>
+        <div id="datesCounterTop" class="dates-counter"></div>
+      </div>
+
+      <div class="cal-grid" id="calGrid">
+        <div class="cal-day-name">Mon</div>
+        <div class="cal-day-name">Tue</div>
+        <div class="cal-day-name">Wed</div>
+        <div class="cal-day-name">Thu</div>
+        <div class="cal-day-name weekend">Fri</div>
+        <div class="cal-day-name weekend">Sat</div>
+        <div class="cal-day-name weekend">Sun</div>
+      </div>
+
+      <div class="selected-dates">
+        <div class="dates-label">Selected dates</div>
+        <div class="date-list" id="dateList"><span class="dates-empty">No dates selected yet</span></div>
+        <div id="datesCounter" class="dates-counter"></div>
+      </div>
+    </div>
+
+    <div class="submit-area">
+      <button type="submit" class="submit-btn" id="submitBtn">Submit expression of interest →</button>
+      <div class="submit-hint">No commitment required — we'll reach out to confirm</div>
+    </div>
+
+  </form>
+
+  <div class="sponsor-bar">
+    Organised by <a href="https://claudecommunity.com.au" target="_blank">Claude Community</a>
+    &nbsp;·&nbsp;
+    <a href="https://discord.gg/G9frgeGyG" target="_blank">Join us on Discord</a>
+  </div>
+
+</div>
+<script>
+// ── Tool multi-select ──────────────────────────────────────────────────────
+const selectedTools = new Set();
+document.querySelectorAll('.tool-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const tool = chip.dataset.tool;
+    if (selectedTools.has(tool)) { selectedTools.delete(tool); chip.classList.remove('selected'); }
+    else { selectedTools.add(tool); chip.classList.add('selected'); }
+  });
+});
+
+// ── Calendar ───────────────────────────────────────────────────────────────
+const MAX_DATES = 10;
+const today = new Date(); today.setHours(0,0,0,0);
+const sixMonthsOut = new Date(today); sixMonthsOut.setMonth(sixMonthsOut.getMonth() + 6);
+let currentYear = today.getFullYear(), currentMonth = today.getMonth();
+let selectedDates = [];
+
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function dateKey(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function isEligible(d) {
+  if (d < today || d > sixMonthsOut) return false;
+  const dow = d.getDay();
+  return dow >= 1 && dow <= 4;
+}
+
+function renderCalendar() {
+  document.getElementById('monthLabel').textContent = `${MONTHS[currentMonth]} ${currentYear}`;
+  const grid = document.getElementById('calGrid');
+  grid.querySelectorAll('.cal-cell').forEach(c => c.remove());
+  const first = new Date(currentYear, currentMonth, 1);
+  let startDow = first.getDay(); if (startDow === 0) startDow = 7;
+  for (let i = 0; i < startDow - 1; i++) {
+    const c = document.createElement('div'); c.className = 'cal-cell'; grid.appendChild(c);
+  }
+  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+  for (let d = 1; d <= daysInMonth; d++) {
+    const date = new Date(currentYear, currentMonth, d);
+    const cell = document.createElement('div'); cell.className = 'cal-cell'; cell.textContent = d;
+    if (date.getTime() === today.getTime() && isEligible(date)) cell.classList.add('today-cell');
+    if (isEligible(date)) {
+      cell.classList.add('valid');
+      if (selectedDates.find(s => s.key === dateKey(date))) cell.classList.add('selected');
+      cell.addEventListener('click', () => handleDateClick(date));
+    } else {
+      cell.classList.add('past');
+    }
+    grid.appendChild(cell);
+  }
+  updateCounter();
+}
+
+function handleDateClick(date) {
+  const key = dateKey(date);
+  const existing = selectedDates.findIndex(s => s.key === key);
+  if (existing >= 0) {
+    selectedDates.splice(existing, 1);
+  } else {
+    if (selectedDates.length >= MAX_DATES) { alert(`You can select up to ${MAX_DATES} dates.`); return; }
+    selectedDates.push({ key, date: new Date(date) });
+  }
+  renderCalendar();
+  renderDates();
+}
+
+function renderDates() {
+  const list = document.getElementById('dateList'); list.innerHTML = '';
+  if (!selectedDates.length) { list.innerHTML = '<span class="dates-empty">No dates selected yet</span>'; return; }
+  [...selectedDates].sort((a,b) => a.date - b.date).forEach(s => {
+    const tag = document.createElement('div'); tag.className = 'date-tag';
+    const lbl = document.createElement('span');
+    lbl.textContent = s.date.toLocaleDateString('en-AU', { weekday:'short', day:'numeric', month:'short', year:'numeric' });
+    const btn = document.createElement('button'); btn.type = 'button'; btn.innerHTML = '&#x2715;'; btn.title = 'Remove';
+    btn.onclick = () => { selectedDates = selectedDates.filter(x => x.key !== s.key); renderCalendar(); renderDates(); };
+    tag.appendChild(lbl); tag.appendChild(btn); list.appendChild(tag);
+  });
+}
+
+function updateCounter() {
+  const n = selectedDates.length, txt = n > 0 ? `${n} / ${MAX_DATES} dates selected` : '';
+  document.getElementById('datesCounter').textContent = txt;
+  document.getElementById('datesCounterTop').textContent = txt;
+}
+
+document.getElementById('prevMonth').addEventListener('click', () => { currentMonth--; if (currentMonth < 0) { currentMonth = 11; currentYear--; } renderCalendar(); });
+document.getElementById('nextMonth').addEventListener('click', () => { currentMonth++; if (currentMonth > 11) { currentMonth = 0; currentYear++; } renderCalendar(); });
+renderCalendar();
+
+// ── Word counter ───────────────────────────────────────────────────────────
+document.getElementById('talkAbstract').addEventListener('input', function() {
+  const words = this.value.trim() === '' ? 0 : this.value.trim().split(/\s+/).length;
+  const el = document.getElementById('charCount');
+  el.textContent = `${words} / 200 words`;
+  el.classList.toggle('warn', words > 200);
+});
+
+// ── Submit ─────────────────────────────────────────────────────────────────
+document.getElementById('speakerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const errorBanner = document.getElementById('errorBanner');
+  errorBanner.classList.remove('show');
+
+  const required = ['fullName','email','talkTitle','talkTopic','talkAbstract','talkLength'];
+  let valid = true;
+  required.forEach(id => {
+    const el = document.getElementById(id);
+    const empty = el.value.trim() === '';
+    el.style.borderColor = empty ? '#E24B4A' : '';
+    if (empty) valid = false;
+  });
+  if (!valid) { document.querySelector('[style*="E24B4A"]')?.focus(); return; }
+
+  const wordCount = document.getElementById('talkAbstract').value.trim().split(/\s+/).length;
+  if (wordCount > 200) { alert('Please keep your abstract under 200 words.'); document.getElementById('talkAbstract').focus(); return; }
+
+  const datesText = selectedDates.length > 0
+    ? [...selectedDates].sort((a,b) => a.date - b.date)
+        .map(s => s.date.toLocaleDateString('en-AU', { weekday:'long', day:'numeric', month:'long', year:'numeric' }))
+        .join('\n')
+    : 'No dates selected';
+
+  const payload = {
+    fullName:       document.getElementById('fullName').value.trim(),
+    email:          document.getElementById('email').value.trim(),
+    linkedin:       document.getElementById('linkedin').value.trim(),
+    website:        document.getElementById('website').value.trim(),
+    industry:       document.getElementById('industry').value.trim(),
+    tools:          [...selectedTools],
+    talkTitle:      document.getElementById('talkTitle').value.trim(),
+    talkTopic:      document.getElementById('talkTopic').value.trim(),
+    talkAbstract:   document.getElementById('talkAbstract').value.trim(),
+    talkLength:     document.getElementById('talkLength').value,
+    prevTalk:       document.getElementById('prevTalk').value.trim(),
+    availableDates: datesText,
+  };
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = 'Submitting…';
+
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `Error ${res.status}`);
+
+    document.getElementById('speakerForm').style.display = 'none';
+    document.getElementById('successBanner').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  } catch (err) {
+    errorBanner.textContent = `Submission failed: ${err.message}`;
+    errorBanner.classList.add('show');
+    btn.disabled = false; btn.textContent = 'Submit expression of interest →';
+  }
+});
+</script>
+</body>
+</html>
