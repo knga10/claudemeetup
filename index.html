@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speak at a Claude Meetup — Claude Community</title>
+<meta name="description" content="Express your interest in presenting at a Claude Community meetup in Australia.">
+<meta property="og:title" content="Speak at a Claude Meetup — Claude Community">
+<meta property="og:description" content="Got something worth sharing about Claude or AI? We'd love to hear from you.">
+<meta property="og:url" content="https://claudecommunity.com.au">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page-wrap">
+
+  <header class="header">
+    <div class="logo-area">
+      <div class="logo-dot">
+        <svg viewBox="0 0 20 20" fill="white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M10 2C5.58 2 2 5.58 2 10s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm0 14.4A6.4 6.4 0 1 1 10 3.6a6.4 6.4 0 0 1 0 12.8zm.8-9.6h-1.6v4.8l4.16 2.52.8-1.32-3.36-2V6.8z"/>
+        </svg>
+      </div>
+      <span class="logo-name">Claude Community</span>
+    </div>
+    <nav class="header-links" aria-label="Site links">
+      <a href="https://claudecommunity.com.au" target="_blank" rel="noopener">claudecommunity.com.au ↗</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="https://discord.gg/G9frgeGyG" target="_blank" rel="noopener">Join Discord ↗</a>
+    </nav>
+    <h1>Speak at a<br><em>Claude Meetup</em></h1>
+    <div class="divider" role="presentation"></div>
+    <p class="subtitle">Got something worth sharing? We'd love to hear from you. Fill in your details and we'll be in touch.</p>
+  </header>
+
+  <div id="errorBanner" class="error-banner" role="alert" aria-live="polite"></div>
+
+  <div id="successBanner" class="success-banner" role="status" aria-live="polite">
+    <div class="success-icon" aria-hidden="true">🎉</div>
+    <div class="success-title">Expression of interest received!</div>
+    <div class="success-msg">Thanks for putting your hand up — check your inbox for a confirmation. We'll be in touch soon.</div>
+    <div class="success-links">
+      <a href="https://claudecommunity.com.au" target="_blank" rel="noopener">Visit Claude Community</a>
+      <span aria-hidden="true"> · </span>
+      <a href="https://discord.gg/G9frgeGyG" target="_blank" rel="noopener">Join the Discord</a>
+    </div>
+  </div>
+
+  <form id="speakerForm" novalidate>
+
+    <!-- Section 1: About You -->
+    <section class="card" aria-labelledby="section1-title">
+      <h2 class="card-title" id="section1-title"><span class="num" aria-hidden="true">1</span> About you</h2>
+      <div class="row-2">
+        <div class="field">
+          <label for="fullName">Full name <span class="req" aria-label="required">*</span></label>
+          <input type="text" id="fullName" name="fullName" placeholder="Alex Chen" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="req" aria-label="required">*</span></label>
+          <input type="email" id="email" name="email" placeholder="alex@example.com" autocomplete="email" required>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="linkedin">LinkedIn</label>
+          <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/yourname">
+        </div>
+        <div class="field">
+          <label for="website">Website</label>
+          <input type="url" id="website" name="website" placeholder="https://yoursite.com">
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Your Talk -->
+    <section class="card" aria-labelledby="section2-title">
+      <h2 class="card-title" id="section2-title"><span class="num" aria-hidden="true">2</span> Your talk</h2>
+      <div class="field">
+        <label for="talkTitle">Talk title <span class="req" aria-label="required">*</span></label>
+        <input type="text" id="talkTitle" name="talkTitle" placeholder="e.g. Building agents with Claude that actually work" required>
+      </div>
+      <div class="field">
+        <label for="talkTopic">Topic <span class="req" aria-label="required">*</span></label>
+        <input type="text" id="talkTopic" name="talkTopic" placeholder="e.g. AI agents, prompt engineering, product building…" required>
+      </div>
+      <div class="field">
+        <label for="talkAbstract">
+          Abstract <span class="req" aria-label="required">*</span>
+          <span class="label-note">(max 200 words)</span>
+        </label>
+        <textarea id="talkAbstract" name="talkAbstract" placeholder="What's your talk about? What will the audience take away?" required></textarea>
+        <div id="charCount" class="char-count" aria-live="polite">0 / 200 words</div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="talkLength">Presentation length <span class="req" aria-label="required">*</span></label>
+          <select id="talkLength" name="talkLength" required>
+            <option value="">Select length…</option>
+            <option value="Lightning (5 min)">Lightning (5 min)</option>
+            <option value="Short (10 min)">Short (10 min)</option>
+            <option value="Standard (20 min)">Standard (20 min)</option>
+            <option value="Extended (30 min)">Extended (30 min)</option>
+            <option value="Workshop (45 min)">Workshop (45 min)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="prevTalk">Previous presentation link</label>
+          <input type="url" id="prevTalk" name="prevTalk" placeholder="https://slides.com or YouTube link">
+          <div class="field-hint">Optional — slides, recording, or talk page</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Availability -->
+    <section class="card" aria-labelledby="section3-title">
+      <h2 class="card-title" id="section3-title"><span class="num" aria-hidden="true">3</span> Preferred dates &amp; times</h2>
+      <p class="section-note">Pick up to <strong>10</strong> preferred slots (Mon–Thu afternoons &amp; evenings, next 6 months). We'll do our best to match.</p>
+
+      <div class="cal-header">
+        <div class="cal-nav">
+          <button type="button" id="prevMonth" aria-label="Previous month">&#8249;</button>
+          <span class="cal-month-label" id="monthLabel" aria-live="polite"></span>
+          <button type="button" id="nextMonth" aria-label="Next month">&#8250;</button>
+        </div>
+        <div id="slotsCounterTop" class="slots-counter" aria-live="polite"></div>
+      </div>
+
+      <div class="cal-grid" id="calGrid" role="grid" aria-label="Date picker">
+        <div class="cal-day-name" role="columnheader">Mon</div>
+        <div class="cal-day-name" role="columnheader">Tue</div>
+        <div class="cal-day-name" role="columnheader">Wed</div>
+        <div class="cal-day-name" role="columnheader">Thu</div>
+        <div class="cal-day-name cal-day-unavail" role="columnheader">Fri</div>
+        <div class="cal-day-name cal-day-unavail" role="columnheader">Sat</div>
+        <div class="cal-day-name cal-day-unavail" role="columnheader">Sun</div>
+      </div>
+
+      <div class="time-picker" id="timePicker" hidden>
+        <label id="timePickerLabel">Preferred time for <strong id="dateLabel"></strong></label>
+        <div class="time-options" id="timeOptions" role="group" aria-labelledby="timePickerLabel">
+          <button type="button" class="time-chip" data-time="12:00pm">12:00pm</button>
+          <button type="button" class="time-chip" data-time="1:00pm">1:00pm</button>
+          <button type="button" class="time-chip" data-time="2:00pm">2:00pm</button>
+          <button type="button" class="time-chip" data-time="3:00pm">3:00pm</button>
+          <button type="button" class="time-chip" data-time="4:00pm">4:00pm</button>
+          <button type="button" class="time-chip" data-time="5:00pm">5:00pm</button>
+          <button type="button" class="time-chip" data-time="6:00pm">6:00pm</button>
+          <button type="button" class="time-chip" data-time="6:30pm">6:30pm</button>
+          <button type="button" class="time-chip" data-time="7:00pm">7:00pm</button>
+          <button type="button" class="time-chip" data-time="7:30pm">7:30pm</button>
+          <button type="button" class="time-chip" data-time="8:00pm">8:00pm</button>
+        </div>
+        <div class="field-hint">Select a preferred time (optional)</div>
+      </div>
+
+      <div class="selected-slots" id="selectedSlots">
+        <div class="slots-label">Selected slots</div>
+        <div class="slot-list" id="slotList" aria-live="polite">
+          <span class="slots-empty">No dates selected yet</span>
+        </div>
+        <div id="slotsCounter" class="slots-counter" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <div class="submit-area">
+      <button type="submit" class="submit-btn" id="submitBtn">Submit expression of interest →</button>
+      <div class="submit-hint">No commitment required — we'll reach out to confirm</div>
+    </div>
+
+  </form>
+
+  <footer class="sponsor-bar">
+    Organised by <a href="https://claudecommunity.com.au" target="_blank" rel="noopener">Claude Community</a>
+    <span aria-hidden="true"> · </span>
+    <a href="https://discord.gg/G9frgeGyG" target="_blank" rel="noopener">Join us on Discord</a>
+  </footer>
+
+</div><!-- .page-wrap -->
+
+<script src="config.js"></script>
+<script src="calendar.js"></script>
+<script src="form.js"></script>
+</body>
+</html>

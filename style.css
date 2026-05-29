@@ -1,0 +1,564 @@
+/* ============================================
+   Claude Community — Speaker Interest Form
+   style.css
+   ============================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --coral:        #C15F3C;
+  --coral-light:  #E8926E;
+  --coral-xlight: #F7E8E1;
+  --pampas:       #F4F3EE;
+  --cloudy:       #B1ADA1;
+  --charcoal:     #2C2A26;
+  --mid:          #5E5A54;
+  --border:       #D8D4CC;
+  --white:        #FFFFFF;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+
+  --radius:    10px;
+  --radius-sm:  6px;
+}
+
+/* ── Base ──────────────────────────────────── */
+
+body {
+  font-family: var(--font-body);
+  background: var(--pampas);
+  color: var(--charcoal);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── Header ────────────────────────────────── */
+
+.header {
+  text-align: center;
+  padding: 2.5rem 0 2rem;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.logo-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--coral);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-dot svg {
+  width: 18px;
+  height: 18px;
+}
+
+.logo-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  letter-spacing: 0.01em;
+}
+
+.header-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  font-size: 0.82rem;
+  color: var(--mid);
+  margin-bottom: 2rem;
+}
+
+.header-links a {
+  color: var(--coral);
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.15s;
+}
+
+.header-links a:hover { opacity: 0.75; }
+
+.header-links .sep { color: var(--border); }
+
+h1 {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--charcoal);
+  margin-bottom: 0.75rem;
+}
+
+h1 em {
+  font-style: normal;
+  color: var(--coral);
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--mid);
+  line-height: 1.6;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.divider {
+  width: 48px;
+  height: 2px;
+  background: var(--coral);
+  border-radius: 2px;
+  margin: 1.5rem auto;
+}
+
+/* ── Cards ─────────────────────────────────── */
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title .num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--coral);
+  color: white;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Form fields ───────────────────────────── */
+
+.field { margin-bottom: 1.1rem; }
+.field:last-child { margin-bottom: 0; }
+
+label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--mid);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+label .req { color: var(--coral); margin-left: 2px; }
+
+.label-note {
+  font-weight: 300;
+  text-transform: none;
+  font-size: 0.75rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="url"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.93rem;
+  color: var(--charcoal);
+  background: var(--white);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 3px rgba(193, 95, 60, 0.12);
+}
+
+input.error,
+select.error,
+textarea.error {
+  border-color: #E24B4A;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.55;
+}
+
+.field-hint {
+  font-size: 0.78rem;
+  color: var(--cloudy);
+  margin-top: 0.3rem;
+}
+
+.char-count {
+  font-size: 0.78rem;
+  color: var(--cloudy);
+  text-align: right;
+  margin-top: 0.3rem;
+}
+
+.char-count.warn { color: var(--coral); }
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.section-note {
+  font-size: 0.85rem;
+  color: var(--mid);
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+/* ── Calendar ──────────────────────────────── */
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cal-nav button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: var(--mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s, color 0.12s;
+  font-family: var(--font-body);
+  line-height: 1;
+}
+
+.cal-nav button:hover {
+  background: var(--coral-xlight);
+  color: var(--coral);
+}
+
+.cal-month-label {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  min-width: 160px;
+  text-align: center;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.cal-day-name {
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--cloudy);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.3rem 0;
+}
+
+.cal-day-unavail { color: var(--border); }
+
+.cal-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  cursor: default;
+  transition: background 0.1s;
+  user-select: none;
+}
+
+.cal-cell.valid {
+  cursor: pointer;
+  color: var(--charcoal);
+}
+
+.cal-cell.valid:hover { background: var(--coral-xlight); }
+
+.cal-cell.selected {
+  background: var(--coral) !important;
+  color: white !important;
+  font-weight: 500;
+}
+
+.cal-cell.past { color: var(--border); }
+.cal-cell.empty { background: transparent; }
+
+.cal-cell.today-cell {
+  border: 1px solid var(--coral);
+  color: var(--coral);
+  font-weight: 500;
+}
+
+.cal-cell.today-cell.selected {
+  color: white;
+  border-color: transparent;
+}
+
+/* ── Time picker ───────────────────────────── */
+
+.time-picker { margin-top: 1rem; }
+.time-picker label { margin-bottom: 0.5rem; }
+
+.time-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.time-chip {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  color: var(--mid);
+  background: transparent;
+  transition: all 0.12s;
+  font-family: var(--font-body);
+}
+
+.time-chip:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+.time-chip.selected {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: white;
+}
+
+/* ── Selected slots ────────────────────────── */
+
+.selected-slots { margin-top: 1rem; }
+
+.slots-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--mid);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.slot-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.slot-tag {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--coral-xlight);
+  border: 1px solid #E8C4B4;
+  color: var(--coral);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  padding: 0.25rem 0.65rem;
+}
+
+.slot-tag button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--coral);
+  font-size: 0.85rem;
+  padding: 0;
+  line-height: 1;
+  opacity: 0.7;
+  font-family: var(--font-body);
+}
+
+.slot-tag button:hover { opacity: 1; }
+
+.slots-empty {
+  font-size: 0.85rem;
+  color: var(--cloudy);
+  font-style: italic;
+}
+
+.slots-counter {
+  font-size: 0.78rem;
+  color: var(--mid);
+  margin-top: 0.4rem;
+}
+
+/* ── Submit ────────────────────────────────── */
+
+.submit-area {
+  text-align: center;
+  padding: 1rem 0 0;
+}
+
+.submit-btn {
+  display: inline-block;
+  background: var(--coral);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 2.5rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.01em;
+  min-width: 280px;
+}
+
+.submit-btn:hover:not(:disabled) { background: var(--coral-light); }
+.submit-btn:active:not(:disabled) { transform: scale(0.98); }
+.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.submit-hint {
+  font-size: 0.8rem;
+  color: var(--cloudy);
+  margin-top: 0.6rem;
+}
+
+/* ── Banners ───────────────────────────────── */
+
+.error-banner {
+  display: none;
+  background: #FFF0F0;
+  border: 1px solid #F09595;
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+  color: #A32D2D;
+}
+
+.error-banner.show { display: block; }
+
+.success-banner {
+  display: none;
+  background: #F0FAF5;
+  border: 1px solid #93D4B3;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.success-banner.show { display: block; }
+
+.success-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+
+.success-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: #0F6E56;
+  margin-bottom: 0.4rem;
+}
+
+.success-msg {
+  font-size: 0.9rem;
+  color: #1D9E75;
+}
+
+.success-links {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.success-links a {
+  color: var(--coral);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.success-links a:hover { text-decoration: underline; }
+
+/* ── Footer ────────────────────────────────── */
+
+.sponsor-bar {
+  text-align: center;
+  padding: 1.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--cloudy);
+}
+
+.sponsor-bar a {
+  color: var(--coral);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.sponsor-bar a:hover { text-decoration: underline; }
+
+/* ── Responsive ────────────────────────────── */
+
+@media (max-width: 540px) {
+  .row-2 { grid-template-columns: 1fr; }
+  h1 { font-size: 1.7rem; }
+  .card { padding: 1.25rem; }
+  .time-chip { font-size: 0.75rem; }
+  .submit-btn { min-width: unset; width: 100%; }
+}

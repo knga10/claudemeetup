@@ -1,0 +1,7 @@
+{
+  "name": "claude-community-speaker-form",
+  "version": "1.0.0",
+  "description": "Speaker interest form for Claude Community meetups",
+  "engines": { "node": "18.x" },
+  "private": true
+}
