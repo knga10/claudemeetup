@@ -16,6 +16,23 @@ abstractTA.addEventListener('input', () => {
   charCount.classList.toggle('warn', words > 200);
 });
 
+/* ── Tool multi-select ─────────────────────── */
+
+const selectedTools = new Set();
+
+document.querySelectorAll('.tool-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const tool = chip.dataset.tool;
+    if (selectedTools.has(tool)) {
+      selectedTools.delete(tool);
+      chip.classList.remove('selected');
+    } else {
+      selectedTools.add(tool);
+      chip.classList.add('selected');
+    }
+  });
+});
+
 /* ── Airtable submission ───────────────────── */
 
 async function submitToAirtable(fields) {
@@ -107,6 +124,8 @@ document.getElementById('speakerForm').addEventListener('submit', async (e) => {
       'Email':                   f.email.value.trim(),
       'LinkedIn':                f.linkedin.value.trim(),
       'Website':                 f.website.value.trim(),
+      'Industry':                f.industry.value.trim(),
+      'Claude Tools':            [...selectedTools].join(', '),
       'Talk Title':              f.talkTitle.value.trim(),
       'Topic':                   f.talkTopic.value.trim(),
       'Abstract':                f.talkAbstract.value.trim(),
